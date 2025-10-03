@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Попался!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 20%;
+            background-color: #f4f4f4;
+        }
+        .loading-text {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            width: 50%;
+            height: 20px;
+            background-color: #ddd;
+            margin: 0 auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: inset 0 0 5px rgba(0, 0, 0, 0.2);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background-color: #ff4d4d;
+            transition: width 0.3s ease;
+        }
+        img {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+        }
+        .fine-text {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #333;
+        }
+        .fine-link {
+            color: #ff4d4d;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .fine-link:hover {
+            color: #ff1a1a;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading-text">Скачивание ультра-мега-вируса...</div>
+    <div class="progress-bar">
+        <div class="progress-bar-fill"></div>
+    </div>
+
+    <script>
+        // Функция для имитации загрузки
+        function simulateDownload() {
+            const progressBarFill = document.querySelector('.progress-bar-fill');
+            let width = 0;
+
+            // Интервал для увеличения ширины прогресс-бара
+            const interval = setInterval(() => {
+                if (width >= 100) {
+                    clearInterval(interval); // Остановить интервал при завершении загрузки
+                    showImage();
+                } else {
+                    width += Math.random() * 10; // Увеличиваем прогресс случайным образом
+                    if (width > 100) width = 100; // Ограничиваем до 100%
+                    progressBarFill.style.width = width + '%';
+                }
+            }, 300); // Обновление каждые 300 мс
+        }
+
+        // Функция для отображения картинки и текста с "штрафом"
+        function showImage() {
+            // Указываем ссылку на вашу картинку
+            const imageUrl = 'https://img2.joyreactor.cc/pics/comment/СПб-Россия-страны-3914862.jpeg'; // Замените на реальную ссылку
+
+            // Создаем элемент img и добавляем его на страницу
+            const imageElement = document.createElement('img');
+            imageElement.src = imageUrl;
+            imageElement.alt = 'Попался!';
+            document.body.innerHTML = ''; // Очищаем текущий контент
+            document.body.appendChild(imageElement);
+
+            // Добавляем текст под картинкой
+            const textElement = document.createElement('p');
+            textElement.textContent = "Вы серьезно повелись? 😂 Это просто розыгрыш!";
+            document.body.appendChild(textElement);
+
+            // Добавляем текст со "штрафом" и ссылкой
+            const fineText = document.createElement('p');
+            fineText.className = 'fine-text';
+            fineText.innerHTML = 'Вам выписан малус 100 рублей. <span class="fine-link">Оплатить штраф</span>';
+            document.body.appendChild(fineText);
+
+            // Добавляем обработчик клика на "ссылку"
+            const fineLink = document.querySelector('.fine-link');
+            fineLink.addEventListener('click', () => {
+                alert("Это был розыгрыш! Никакого штрафа нет. 😄");
+            });
+        }
+
+        // Запускаем загрузку
+        simulateDownload();
+    </script>
+</body>
+</html>
